@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: shifts-backend
+  datasource:
+    url: ${JDBC_URL:jdbc:mysql://localhost:33306/shifts?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USER:shifts}
+    password: ${DB_PASSWORD:shifts}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${PORT:8080}
